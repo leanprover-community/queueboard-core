@@ -8,7 +8,9 @@
 
 ## static/dependency_dashboard.html
 A self-contained page — markup, CSS and ~1300 lines of inline JS in one file — with d3 from an
-SRI-pinned CDN and its data from `dependency_graph.json`, which `dashboard.py` copies out of
+SRI-pinned CDN URL naming an exact release (`test_cdn_pins.py` enforces this for every page: a
+floating URL like `d3.v7.min.js` changed content under its hash and took the page down), and its
+data from `dependency_graph.json`, which `dashboard.py` copies out of
 `api/`. `dashboard.py` copies the page itself verbatim into `gh-pages/`, so there is no build
 step; editing the file is the whole change. Conventions it is easy to break:
 - **Colours come only from CSS custom properties**, resolved once per theme by `readPalette()`;
@@ -81,6 +83,7 @@ bash scripts/repo_check_compose.sh                                              
   - `uv run python src/queueboard/test_snapshot.py`
   - `uv run python src/queueboard/test_process.py`
   - `uv run python src/queueboard/test_util.py`
+  - `uv run python -m queueboard.test_cdn_pins` (every external script/stylesheet is SRI-pinned to an exact x.y.z)
   - `uv run python src/queueboard/test_reviewer_topics.py`
   - other non-DB checks.
 - If Compose checks cannot run, clearly report that gap and request user-run results when needed.
